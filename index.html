@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JimNoise Entertainment Bookings</title>
+
+  <!-- SEO Meta -->
+  <meta name="description" content="Book JimNoise Entertainment for top-tier DJ performances, events, and merchandise. Bringing energy to every show!">
+  <meta name="keywords" content="JimNoise, DJ, bookings, entertainment, Limpopo, gigs, events, house parties, club DJ">
+  <meta name="author" content="JimNoise Entertainment">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JimNoise Entertainment Bookings">
+  <meta property="og:description" content="Book JimNoise Entertainment for top-tier DJ performances, events, and merchandise.">
+  <meta property="og:image" content="img/FB_IMG_1755802214003.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins&display=swap" rel="stylesheet"/>
+
+  <!-- AOS (scroll animations) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+  <!-- Swiper (testimonials slider) -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #000000, #1a1a1a);
+      color: #fff; overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* LIGHT MODE (toggle) */
+    body.light-mode {
+      background: linear-gradient(to right, #ffffff, #f2f2f2);
+      color: #111;
+    }
+
+    /* HEADER */
+    header {
+      padding: 15px 20px; background: #111;
+      display: flex; align-items: center;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    }
+    body.light-mode header { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    header img { height: 50px; margin-right: 15px; border-radius:6px; object-fit:cover; }
+    header h1 { font-family: 'Orbitron', sans-serif; font-size: 22px; color: #ff4d4d; }
+    .toggle-btn { font-size: 24px; color: #fff; cursor: pointer; margin-left: auto; }
+    body.light-mode .toggle-btn { color: #111; }
+
+    /* DARK/LIGHT TOGGLE BUTTON */
+    #modeToggle { margin-left: 12px; }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed; top: 0; left: -260px;
+      width: 250px; height: 100%; background: #111;
+      padding-top: 70px; transition: 0.4s; z-index: 1500;
+    }
+    .sidebar.active { left: 0; }
+    .sidebar a {
+      display: block; padding: 12px 20px;
+      text-decoration: none; color: #fff; font-size: 18px;
+      transition: 0.3s;
+    }
+    .sidebar a:hover { background: #ff4d4d; }
+    .sidebar .close-sidebar {
+      position: absolute; top: 15px; right: 20px;
+      font-size: 22px; color: #fff; cursor: pointer;
+    }
+
+    /* SIDEBAR OVERLAY */
+    .overlay {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none; z-index: 1400;
+    }
+    .overlay.active { display: block; }
+
+    /* HERO */
+    .hero {
+      text-align: center; padding: 120px 20px;
+      background: url('img/FB_IMG_1755802214003.jpg') no-repeat center center;
+      background-size: cover; background-attachment: fixed;
+      position: relative; margin-top: 70px;
+      min-height: 60vh;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .hero::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      transition: background 0.3s;
+    }
+    body.light-mode .hero::before { background: rgba(255,255,255,0.2); }
+    .hero-content { position: relative; z-index: 2; max-width:1000px; padding: 30px; }
+    .hero h2 { font-size: 40px; margin-bottom: 20px; color: #fff; animation: glow 2s ease-in-out infinite alternate; }
+    body.light-mode .hero h2 { color: #ff4d4d; }
+    .hero p { font-size: 18px; margin-bottom: 25px; }
+    .btn {
+      padding: 12px 25px; background: #ff4d4d; border: none;
+      color: #fff; font-size: 16px; cursor: pointer;
+      border-radius: 30px; transition: 0.3s;
+    }
+    .btn:hover { background: #e60000; }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4d4d; }
+      to { text-shadow: 0 0 25px #ff4d4d, 0 0 5px #fff; }
+    }
+
+    /* SECTIONS */
+    .section { padding: 70px 50px; text-align: center; }
+    .section h3 { font-size: 32px; color: #ff4d4d; margin-bottom: 20px; }
+    body.light-mode .section h3 { color: #d23b3b; }
+
+    /* SERVICES */
+    .services { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+    .card {
+      background: #222; padding: 30px; border-radius: 12px;
+      width: 250px; transition: transform 0.3s ease;
+    }
+    .card:hover { transform: scale(1.05); }
+    .card i { font-size: 40px; color: #ff4d4d; margin-bottom: 20px; }
+
+    /* MERCHANDISE */
+    .merchandise { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+    .merch-item {
+      width: 180px; height: 220px; background: #222;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+    }
+    .merch-item:hover { background: #333; }
+
+    /* POPUP */
+    .popup {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center;
+      z-index: 2000;
+    }
+    .popup-content {
+      background: #111; padding: 25px; border-radius: 12px;
+      text-align: center; width: 320px;
+    }
+    .popup-content img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+    .close-btn { color: #fff; font-size: 20px; float: right; cursor: pointer; }
+    .whatsapp-caption {
+      margin: 15px 0; font-size: 14px; color: #ff4d4d; line-height: 1.4;
+    }
+
+    /* CONTACT */
+    .contact { background: #111; padding: 50px; }
+    .contact-info {
+      display: flex; flex-direction: column; align-items: center; gap: 15px;
+    }
+    .contact-info a { color: #ccc; text-decoration: none; font-size: 18px; }
+    .contact-info p i { margin-right: 8px; color: #ff4d4d; }
+    footer { padding: 20px; background: #000; text-align: center; color: #888; }
+
+    /* WhatsApp floating */
+    .whatsapp-float {
+      position: fixed; bottom: 90px; right: 20px;
+      background: #25d366; color: white;
+      border-radius: 50%; padding: 15px;
+      font-size: 28px; box-shadow: 0 0 10px #000;
+      z-index: 3000;
+    }
+
+    /* AUDIO PLAYER */
+    .audio-player { margin-top: 20px; display:flex; gap:12px; align-items:center; justify-content:center; }
+
+    /* GALLERY LIGHTBOX */
+    .gallery { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+    .gallery img { width:150px; height:100px; object-fit:cover; border-radius:8px; cursor:pointer; }
+
+    /* COUNTDOWN */
+    .countdown { font-size: 20px; margin-top: 10px; color: #ffd34d; }
+
+    /* COUNTERS */
+    .counters { display:flex; gap:20px; justify-content:center; margin-top:20px; flex-wrap:wrap; }
+    .counter { background:#222; padding:20px; border-radius:10px; min-width:120px; }
+
+    /* TESTIMONIALS */
+    .swiper { width: 100%; max-width:900px; margin: 0 auto; padding-top: 20px; padding-bottom: 40px; }
+    .swiper-slide { background: #222; padding: 20px; border-radius: 10px; }
+
+    @media(max-width: 768px) {
+      .services { flex-direction: column; }
+      .hero h2 { font-size: 28px; }
+      .gallery img { width: 45%; }
+    }
+  </style>
+
+  <!-- JSON-LD Schema (Organization + Person + ContactPoint) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "JimNoise Entertainment",
+    "url": "https://your-site.example.com",
+    "logo": "https://your-site.example.com/img/FB_IMG_1755802214003.jpg",
+    "sameAs": [
+      "https://instagram.com/Jimnoise_DJ",
+      "https://facebook.com/JimNoiseDJ"
+    ],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+27725069320",
+      "contactType": "Booking"
+    }]
+  }
+  </script>
+
+  <!-- OPTIONAL: Google Analytics placeholder (replace with your GA4 snippet) -->
+  <!-- <script>/* paste GA4 snippet here */</script> -->
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="img/FB_IMG_1755802214003.jpg" alt="JimNoise Logo"/>
+    <h1>JimNoise Entertainment</h1>
+    <!-- Dark/Light toggle -->
+    <button id="modeToggle" class="btn" title="Toggle dark/light">🌙</button>
+    <i class="fas fa-bars toggle-btn" onclick="toggleSidebar()"></i>
+  </header>
+
+  <!-- SIDEBAR + OVERLAY -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <div class="sidebar" id="sidebar">
+    <span class="close-sidebar" onclick="toggleSidebar()">&times;</span>
+    <a href="#about" onclick="toggleSidebar()">About</a>
+    <a href="#services" onclick="toggleSidebar()">Bookings</a>
+    <a href="#merch" onclick="toggleSidebar()">Merchandise</a>
+    <a href="#gallery" onclick="toggleSidebar()">Gallery</a>
+    <a href="#contact" onclick="toggleSidebar()">Contact</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <!-- Optional VIDEO BACKGROUND - uncomment and add your video file if you'd like -->
+    <!--
+    <video autoplay muted loop id="bgVideo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;">
+      <source src="videos/jimnoise-bg.mp4" type="video/mp4">
+    </video>
+    -->
+    <div class="hero-content" data-aos="fade-up">
+      <h2>JIMNOISE ENTERTAINMENT SERVICES ARE:</h2>
+      <p>For Events • Gigs • Private Bookings • Clubs</p>
+      <a href="#contact"><button class="btn">Book Now</button></a>
+
+      <!-- Audio preview (play only on user click) -->
+      <div class="audio-player" style="margin-top:18px;">
+        <audio id="track" preload="none">
+          <source src="audio/jimnoise-mix.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <button id="playBtn" class="btn"><i class="fas fa-play"></i> Play Mix</button>
+        <button id="pauseBtn" class="btn" style="display:none;"><i class="fas fa-pause"></i> Pause</button>
+      </div>
+
+      <!-- Countdown to next merch drop / event -->
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" data-aos="fade-up">
+    <h3>Who is Jimnoise?</h3>
+    <p>Jimnoise is a seasoned DJ & entertainer bringing energy, rhythm and unforgettable vibes to your events. Whether you're throwing a party or hosting a club night, Jimnoise delivers excellence in sound and presence.</p>
+
+    <!-- Counters -->
+    <div class="counters" data-aos="fade-up">
+      <div class="counter">
+        <div style="font-size:28px;" data-target="350">0</div>
+        <div>Events Hosted</div>
+      </div>
+      <div class="counter">
+        <div style="font-size:28px;" data-target="120">0</div>
+        <div>Clubs Played</div>
+      </div>
+      <div class="counter">
+        <div style="font-size:28px;" data-target="10">0</div>
+        <div>Years Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="section" id="services" data-aos="fade-up">
+    <h3>Booking Services</h3>
+    <div class="services">
+      <div class="card" data-aos="zoom-in"><i class="fas fa-headphones"></i><h3>Private Events</h3><p>Birthdays, House Parties, Family Events</p></div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-music"></i><h3>Club Gigs</h3><p>Nightclubs, Bars, Festivals, Lifestyle Events</p></div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-bullhorn"></i><h3>Corporate Bookings</h3><p>Professional Sound Pioneer 350 CDJ's + Mixer</p></div>
+    </div>
+
+    <!-- Booking form (opens WhatsApp with prefilled message) -->
+    <div style="margin-top:30px;">
+      <h4 style="color:#fff;">Quick Booking Request</h4>
+      <form id="bookingForm" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+        <input name="name" type="text" placeholder="Your Name" required style="padding:10px; border-radius:8px; border:none; min-width:220px;">
+        <input name="eventType" type="text" placeholder="Event Type" required style="padding:10px; border-radius:8px; border:none; min-width:220px;">
+        <input name="date" type="date" required style="padding:10px; border-radius:8px; border:none;">
+        <textarea name="details" placeholder="Event Details" rows="1" style="padding:10px; border-radius:8px; border:none; min-width:220px;"></textarea>
+        <button type="submit" class="btn">Send via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section class="section" id="merch" data-aos="fade-up">
+    <h3>Merchandise</h3>
+    <div class="merchandise">
+      <div class="merch-item" onclick="openPopup('img/shirt 1.png')">Item 1</div>
+      <div class="merch-item" onclick="openPopup('img/2.png')">Item 2</div>
+      <div class="merch-item" onclick="openPopup('img/3.png')">Item 3</div>
+      <div class="merch-item" onclick="openPopup('img/4.png')">Item 4</div>
+      <div class="merch-item" onclick="openPopup('img/shirt5.png')">Item 5</div>
+    </div>
+
+    <!-- Newsletter signup -->
+    <div style="margin-top:20px;">
+      <h4 style="color:#fff;">Join the JimNoise List</h4>
+      <!-- Replace action URL with your FormSubmit email endpoint or Mailchimp form action -->
+      <form action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST" style="margin-top:12px;">
+        <input type="email" name="email" placeholder="Enter your email" required style="padding:10px; border-radius:8px; border:none; min-width:260px;">
+        <button type="submit" class="btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery" data-aos="fade-up">
+    <h3>Gallery</h3>
+    <div class="gallery" id="galleryGrid">
+      <img src="img/gig1.jpg" alt="gig1" onclick="openLightbox(this.src)">
+      <img src="img/gig2.jpg" alt="gig2" onclick="openLightbox(this.src)">
+      <img src="img/gig3.jpg" alt="gig3" onclick="openLightbox(this.src)">
+      <img src="img/gig4.jpg" alt="gig4" onclick="openLightbox(this.src)">
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials" data-aos="fade-up">
+    <h3>What fans say</h3>
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">"Best DJ ever — party packed all night!" — S. M.</div>
+        <div class="swiper-slide">"Professional & on time. Sound was perfect." — T. G.</div>
+        <div class="swiper-slide">"Booked for our corporate event, outstanding!" — R. L.</div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup" aria-hidden="true">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closePopup()">&times;</span>
+      <img id="popup-img" src="" alt="Merchandise"/>
+      <div class="whatsapp-caption">
+        Dropping soon... stay ready for the link 🔥 <br/>
+        History in the making, don’t miss out 🚀
+      </div>
+      <a id="buyNowBtn" href="#" target="_blank"><button class="btn">Buy Now</button></a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" style="display:none; position:fixed; z-index:3000; inset:0; background:rgba(0,0,0,0.9); align-items:center; justify-content:center;">
+    <img id="lightbox-img" src="" style="max-width:95%; max-height:85%; border-radius:8px;">
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-aos="fade-up">
+    <h3 style="text-align:center; color: #948686;">Contact Jimnoise</h3>
+    <div class="contact-info">
+      <p><i class="fab fa-whatsapp"></i><a href="https://wa.me/27725069320" target="_blank" rel="noopener">072 506 9320</a></p>
+      <p><i class="fas fa-envelope"></i><a href="mailto:Mabalane06@gmail.com" target="_blank" rel="noopener">Mabalane06@gmail.com</a></p>
+      <p><i class="fab fa-facebook"></i><a href="https://facebook.com/JimNoiseDJ" target="_blank" rel="noopener">Jim Jimmy Jimnoise</a></p>
+      <p><i class="fab fa-instagram"></i><a href="https://instagram.com/Jimnoise_DJ" target="_blank" rel="noopener">@Jimnoise_DJ</a></p>
+    </div>
+  </section>
+
+  <footer>© 2025 JimNoise Entertainment. All rights reserved.</footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a class="whatsapp-float" href="https://wa.me/27725069320" target="_blank" aria-label="Contact on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+  <!-- Swiper JS -->
+  <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // ---------- Sidebar toggle ----------
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("overlay").classList.toggle("active");
+    }
+
+    // ---------- Popup merch ----------
+    function openPopup(imgSrc) {
+      document.getElementById("popup").style.display = "flex";
+      document.getElementById("popup-img").src = imgSrc;
+      const caption = encodeURIComponent("Dropping soon... stay ready for the link 🔥\nHistory in the making, don’t miss out 🚀");
+      document.getElementById("buyNowBtn").href = "https://wa.me/27725069320?text=" + caption;
+      document.getElementById("popup").setAttribute('aria-hidden', 'false');
+    }
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("popup").setAttribute('aria-hidden', 'true');
+    }
+
+    // ---------- Lightbox ----------
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+    document.getElementById('lightbox').addEventListener('click', function(){ this.style.display='none'; });
+
+    // ---------- Audio controls (play only when user clicks) ----------
+    const track = document.getElementById('track');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    playBtn.addEventListener('click', () => {
+      track.play().catch(e => console.log('Playback prevented:', e));
+      playBtn.style.display = 'none';
+      pauseBtn.style.display = '';
+    });
+    pauseBtn.addEventListener('click', () => {
+      track.pause();
+      pauseBtn.style.display = 'none';
+      playBtn.style.display = '';
+    });
+
+    // ---------- Booking form (opens WhatsApp with prefilled text) ----------
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = encodeURIComponent(this.name.value || '—');
+      const eventType = encodeURIComponent(this.eventType.value || '—');
+      const date = encodeURIComponent(this.date.value || '—');
+      const details = encodeURIComponent(this.details.value || '—');
+      const message = `Booking Request:%0AName: ${name}%0AEvent: ${eventType}%0ADate: ${date}%0ADetails: ${details}`;
+      window.open(`https://wa.me/27725069320?text=${message}`, '_blank');
+    });
+
+    // ---------- Countdown (set a default drop date; replace with your date) ----------
+    const countdownEl = document.getElementById('countdown');
+    // Replace this target date with your real merch drop or event date (YYYY-MM-DD)
+    const targetDate = new Date("2025-12-25T00:00:00");
+    function updateCountdown(){
+      const now = new Date();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        countdownEl.textContent = "Merch is live! Check the Buy Now button.";
+        return;
+      }
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const secs = Math.floor((diff % (1000*60)) / 1000);
+      countdownEl.textContent = `${days}d ${hours}h ${mins}m ${secs}s until next drop`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ---------- Counters Animation ----------
+    const counters = document.querySelectorAll('[data-target]');
+    counters.forEach(counterEl => {
+      const update = () => {
+        const target = +counterEl.getAttribute('data-target');
+        const current = +counterEl.textContent;
+        const inc = Math.ceil(target / 100);
+        if (current < target) {
+          counterEl.textContent = current + inc;
+          setTimeout(update, 30);
+        } else {
+          counterEl.textContent = target;
+        }
+      };
+      // start when visible
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            update();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      observer.observe(counterEl);
+    });
+
+    // ---------- Swiper (testimonials) ----------
+    const swiper = new Swiper('.mySwiper', {
+      loop: true,
+      pagination: {
+        el: '.swiper-pagination',
+      },
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+    });
+
+    // ---------- AOS Init ----------
+    AOS.init({ once: true, duration: 800 });
+
+    // ---------- Dark/Light mode toggle ----------
+    const modeToggle = document.getElementById('modeToggle');
+    // load saved preference
+    if (localStorage.getItem('jm-mode') === 'light') document.body.classList.add('light-mode');
+    function setModeButton() {
+      modeToggle.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+    }
+    setModeButton();
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      localStorage.setItem('jm-mode', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+      setModeButton();
+    });
+
+    // Accessibility: close sidebar with Esc
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        document.getElementById('sidebar').classList.remove('active');
+        document.getElementById('overlay').classList.remove('active');
+        closePopup();
+        document.getElementById('lightbox').style.display='none';
+      }
+    });
+
+  </script>
+
+  <!-- Live chat widget (Tawk.to) -->
+  <!--
+    Replace 'YOUR_TAWK_PROPERTY_ID' with your actual Tawk.to property ID (found in Tawk dashboard).
+    Example script below is the standard Tawk embed — replace the src URL accordingly when you get your ID.
+  -->
+  <script type="text/javascript">
+  // BEGIN TAWK.TO (replace with your property ID)
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    // Replace the URL below with your Tawk embed script from your dashboard
+    s1.async=true;
+    s1.src='https://embed.tawk.to/YOUR_TAWK_PROPERTY_ID/default';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!-- END TAWK.TO -->
+
+</body>
+</html>
